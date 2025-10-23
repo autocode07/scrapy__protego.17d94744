@@ -195,7 +195,7 @@ class _RuleSet(object):
 
         # If index.html is allowed, we interpret this as / being allowed too.
         if pattern.endswith('/index.html'):
-            self.allow(pattern[:-10] + '$')
+            self.allow('$' + pattern[:-10])
 
     def disallow(self, pattern):
         if '$' in pattern:
