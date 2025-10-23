@@ -48,19 +48,6 @@ def _enforce_path(pattern):
 class _URLPattern(object):
     """Internal class which represents a URL pattern."""
 
-    def __init__(self, pattern):
-        self._pattern = pattern
-        self.priority = len(pattern)
-        self._contains_asterisk = '*' in self._pattern
-        self._contains_dollar = self._pattern.endswith('$')
-
-        if self._contains_asterisk:
-            self._pattern_before_asterisk = self._pattern[:self._pattern.find('*')]
-        elif self._contains_dollar:
-            self._pattern_before_dollar = self._pattern[:-1]
-
-        self._pattern_compiled = False
-
     def match(self, url):
         """Return True if pattern matches the given URL, otherwise return False."""
         # check if pattern is already compiled
@@ -82,6 +69,19 @@ class _URLPattern(object):
         self._pattern = re.compile(self._pattern)
         self._pattern_compiled = True
         return self._pattern.match(url)
+
+    def __init__(self, pattern):
+        self._pattern = pattern
+        self.priority = len(pattern)
+        self._contains_asterisk = '*' in self._pattern
+        self._contains_dollar = self._pattern.endswith('$')
+
+        if self._contains_asterisk:
+            self._pattern_before_asterisk = self._pattern[:self._pattern.find('*')]
+        elif self._contains_dollar:
+            self._pattern_before_dollar = self._pattern[:-1]
+
+        self._pattern_compiled = False
 
     def _prepare_pattern_for_regex(self, pattern):
         """Return equivalent regex pattern for the given URL pattern."""
