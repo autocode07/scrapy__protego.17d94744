@@ -211,14 +211,17 @@ class _RuleSet(object):
 
     def can_fetch(self, url):
         """Return if the url can be fetched."""
-        url = self._quote_path(url)
-        allowed = True
+        # Quote the URL path to match against patterns
+        quoted_url = self._quote_path(url)
+    
+        # Go through rules in priority order (highest priority first)
         for rule in self._rules:
-            if rule.value.match(url):
-                if rule.field == 'disallow':
-                    allowed = False
-                break
-        return allowed
+            if rule.value.match(quoted_url):
+                # If this rule matches, return based on whether it's allow or disallow
+                return rule.field == 'allow'
+    
+        # If no rules match, default to allowing the URL
+        return True
 
     @property
     def crawl_delay(self):
