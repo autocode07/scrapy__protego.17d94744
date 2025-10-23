@@ -207,7 +207,8 @@ class _RuleSet(object):
         self._rules.append(_Rule(field='disallow', value=_URLPattern(pattern)))
 
     def finalize_rules(self):
-        self._rules.sort(key=lambda r: (r.value.priority, r.field == 'allow'), reverse=True)
+        """TODO: Implement this function"""
+        pass
 
     def can_fetch(self, url):
         """Return if the url can be fetched."""
