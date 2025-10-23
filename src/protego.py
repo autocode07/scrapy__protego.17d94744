@@ -257,17 +257,9 @@ class _RuleSet(object):
 
             if time_unit == 'm':
                 seconds *= 60
-            elif time_unit == 'h':
-                seconds *= 3600
-            elif time_unit == 'd':
-                seconds *= 86400
 
             start_time = None
             end_time = None
-            if time_period:
-                start_time, end_time = time_period.split('-')
-                start_time = time(int(start_time[:2]), int(start_time[-2:]))
-                end_time = time(int(end_time[:2]), int(end_time[-2:]))
         except Exception:
             # Value is malformed, do nothing.
             logger.debug("Malformed rule at line {} : cannot set request rate using '{}'. "
