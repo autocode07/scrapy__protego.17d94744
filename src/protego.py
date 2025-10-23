@@ -244,35 +244,6 @@ class _RuleSet(object):
 
     @request_rate.setter
     def request_rate(self, value):
-        try:
-            parts = value.split()
-            if len(parts) == 2:
-                rate, time_period = parts
-            else:
-                rate, time_period = parts[0], ''
-
-            requests, seconds = rate.split('/')
-            time_unit = seconds[-1].lower()
-            requests, seconds = int(requests), int(seconds[:-1])
-
-            if time_unit == 'm':
-                seconds *= 60
-            elif time_unit == 'h':
-                seconds *= 3600
-            elif time_unit == 'd':
-                seconds *= 86400
-
-            start_time = None
-            end_time = None
-            if time_period:
-                start_time, end_time = time_period.split('-')
-                start_time = time(int(start_time[:2]), int(start_time[-2:]))
-                end_time = time(int(end_time[:2]), int(end_time[-2:]))
-        except Exception:
-            # Value is malformed, do nothing.
-            logger.debug("Malformed rule at line {} : cannot set request rate using '{}'. "
-                         "Ignoring this rule.".format(self._parser_instance._total_line_seen, value))
-            return
 
         self._req_rate = RequestRate(requests, seconds, start_time, end_time)
 
