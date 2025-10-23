@@ -277,7 +277,7 @@ class _RuleSet(object):
         self._req_rate = RequestRate(requests, seconds, start_time, end_time)
 
 
-class Protego(object):
+class Protego():
 
     def __init__(self):
         # A dict mapping user agents (specified in robots.txt) to rule sets.
