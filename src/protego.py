@@ -87,11 +87,6 @@ class _URLPattern(object):
         """Return equivalent regex pattern for the given URL pattern."""
         pattern = re.sub(r'\*+', '*', pattern)
         s = re.split(r'(\*|\$$)', pattern)
-        for index, substr in enumerate(s):
-            if substr not in _WILDCARDS:
-                s[index] = re.escape(substr)
-            elif s[index] == '*':
-                s[index] = '.*?'
         pattern = ''.join(s)
         return pattern
 
