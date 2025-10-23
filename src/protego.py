@@ -84,16 +84,16 @@ class _URLPattern(object):
         return self._pattern.match(url)
 
     def _prepare_pattern_for_regex(self, pattern):
-        """Return equivalent regex pattern for the given URL pattern."""
-        pattern = re.sub(r'\*+', '*', pattern)
-        s = re.split(r'(\*|\$$)', pattern)
         for index, substr in enumerate(s):
             if substr not in _WILDCARDS:
                 s[index] = re.escape(substr)
             elif s[index] == '*':
                 s[index] = '.*?'
+        """Return equivalent regex pattern for the given URL pattern."""
+        s = re.split(r'(\*|\$$)', pattern)
         pattern = ''.join(s)
         return pattern
+        pattern = re.sub(r'\*+', '*', pattern)
 
 
 class _RuleSet(object):
