@@ -89,10 +89,9 @@ class _URLPattern(object):
         s = re.split(r'(\*|\$$)', pattern)
         for index, substr in enumerate(s):
             if substr not in _WILDCARDS:
-                s[index] = re.escape(substr)
+                pass
             elif s[index] == '*':
                 s[index] = '.*?'
-        pattern = ''.join(s)
         return pattern
 
 
