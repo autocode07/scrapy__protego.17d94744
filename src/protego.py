@@ -160,13 +160,20 @@ class _RuleSet(object):
 
     def _quote_path(self, path):
         """Return percent encoded path."""
+        # Parse the URL to get components
         parts = urlparse(path)
-        path = self._unquote(parts.path, ignore='/%')
-        path = quote(path, safe='/%')
-
-        parts = ParseResult('', '', path, parts.params, parts.query, parts.fragment)
-        path = urlunparse(parts)
-        return path or '/'
+    
+        # Unquote the path to normalize it, keeping wildcards and percent signs
+        normalized_path = self._unquote(parts.path, ignore='/*$%')
+    
+        # Re-quote the path with safe characters for URL paths
+        quoted_path = quote(normalized_path, safe='/*%')
+    
+        # Reconstruct the URL with the quoted path
+        quoted_parts = ParseResult(parts.scheme, parts.netloc, quoted_path, 
+                                  parts.params, parts.query, parts.fragment)
+    
+        return urlunparse(quoted_parts)
 
     def _quote_pattern(self, pattern):
         # Corner case for query only (e.g. '/abc?') and param only (e.g. '/abc;') URLs.
