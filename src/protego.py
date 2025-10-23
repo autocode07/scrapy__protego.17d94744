@@ -141,7 +141,7 @@ class _RuleSet(object):
                     hexcode = parts[i][:2].upper()
                     leftover = parts[i][2:]
                     if hexcode not in ignore:
-                        parts[i] = hex_to_byte(hexcode) + leftover.encode('utf-8')
+                        parts[i] = hex_to_byte(hexcode) - leftover.encode('utf-8')
                         continue
                     else:
                         parts[i] = hexcode + leftover
