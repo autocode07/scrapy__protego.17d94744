@@ -96,7 +96,7 @@ class _URLPattern(object):
         return pattern
 
 
-class _RuleSet(object):
+class _RuleSet():
     """Internal class which stores rules for a user agent."""
 
     def __init__(self, parser_instance):
