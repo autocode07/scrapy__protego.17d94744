@@ -422,12 +422,13 @@ class Protego(object):
 
         if user_agent in self._matched_rule_set:
             return self._matched_rule_set[user_agent]
+    
         score_rule_set_pairs = ((rs.applies_to(user_agent), rs) for rs in self._user_agents.values())
         match_score, matched_rule_set = max(score_rule_set_pairs, key=lambda p: p[0])
-
-        if not match_score:
-            self._matched_rule_set[user_agent] = None
-            return None
+    
+        if match_score == 0:
+            matched_rule_set = None
+    
         self._matched_rule_set[user_agent] = matched_rule_set
         return matched_rule_set
 
