@@ -447,16 +447,6 @@ class Protego(object):
             return None
         return matched_rule_set.crawl_delay
 
-    def request_rate(self, user_agent):
-        """Return the request rate specified for the user agent as a named tuple
-        RequestRate(requests, seconds, start_time, end_time). If nothing is
-        specified, return None.
-        """
-        matched_rule_set = self._get_matching_rule_set(user_agent)
-        if not matched_rule_set:
-            return None
-        return matched_rule_set.request_rate
-
     @property
     def sitemaps(self):
         """Get an iterator containing links to sitemaps specified."""
